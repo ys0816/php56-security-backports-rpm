@@ -13,6 +13,11 @@ The packages address the following vulnerabilities:
 - CVE-2026-128064
 - CVE-2026-129289
 - CVE-2026-129496
+- CVE-2026-128988
+- CVE-2026-150185
+- CVE-2026-151070
+- CVE-2026-150630
+- CVE-2026-151113
 
 ## Changes
 
@@ -23,6 +28,9 @@ The packages address the following vulnerabilities:
   - `cve-2026-128064-php5.patch` (`Patch3`)
   - `cve-2026-129289-php5.patch` (`Patch4`)
   - `cve-2026-129496-php5.patch` (`Patch5`)
+  - `cve-2026-128988-php5.patch` (`Patch6`)
+  - `cve-2026-151070-php56-73.patch` (`Patch7`)
+  - `cve-2026-151113-150630-php5.patch` (`Patch8`)
 - Modified the SPEC file for EL6 compatibility.
 - Preserved the original RPM Release number: `23.el6.remi`.
 
