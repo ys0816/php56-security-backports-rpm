@@ -20,6 +20,8 @@ The packages address the following vulnerabilities:
 - CVE-2026-151070
 - CVE-2026-150630
 - CVE-2026-151113
+- CVE-2026-150728
+- CVE-2026-151083
 
 ## 2. Build Environment
 
@@ -46,6 +48,8 @@ The following source code and patches are used.
 | `cve-2026-128988-php5.patch` | Security patch for CVE-2026-128988 and CVE-2026-150185 | [Anton Barinov / php2shell-patches](https://github.com/Anton-Barinov/php2shell-patches/blob/main/patches/cve-2026-128988-php5.patch) |
 | `cve-2026-151070-php56-73.patch` | Security patch for CVE-2026-151070 | [Anton Barinov / php2shell-patches](https://github.com/Anton-Barinov/php2shell-patches/blob/main/patches/cve-2026-151070-php56-73.patch) |
 | `cve-2026-151113-150630-php5.patch` | Security patch for CVE-2026-150630 and CVE-2026-151113 | [Anton Barinov / php2shell-patches](https://github.com/Anton-Barinov/php2shell-patches/blob/main/patches/cve-2026-151113-150630-php5.patch) |
+| `ghsa-8mvj-9vcm-2r68-php56-81.patch` | Security patch for CVE-2026-150728 | [Anton Barinov / php2shell-patches](https://github.com/Anton-Barinov/php2shell-patches/blob/main/patches/ghsa-8mvj-9vcm-2r68-php56-81.patch) |
+| `ghsa-588p-2r25-9crr-php5.patch` | Security patch for CVE-2026-151083 | [Anton Barinov / php2shell-patches](https://github.com/Anton-Barinov/php2shell-patches/blob/main/patches/ghsa-588p-2r25-9crr-php5.patch) |
 
 The patch-to-CVE mapping is as follows:
 
@@ -59,6 +63,8 @@ The patch-to-CVE mapping is as follows:
 | `cve-2026-128988-php5.patch` (`Patch6`) | CVE-2026-128988, CVE-2026-150185 |
 | `cve-2026-151070-php56-73.patch` (`Patch7`) | CVE-2026-151070 |
 | `cve-2026-151113-150630-php5.patch` (`Patch8`) | CVE-2026-150630, CVE-2026-151113 |
+| `ghsa-8mvj-9vcm-2r68-php56-81.patch` (`Patch9`) | CVE-2026-150728 |
+| `ghsa-588p-2r25-9crr-php5.patch` (`Patch10`) | CVE-2026-151083 |
 
 The patches are automatically applied by `rpmbuild` during the `%prep` stage, as defined in the SPEC file.
 
@@ -72,6 +78,8 @@ The patch application order is:
 6. `cve-2026-128988-php5.patch` (`Patch6`)
 7. `cve-2026-151070-php56-73.patch` (`Patch7`)
 8. `cve-2026-151113-150630-php5.patch` (`Patch8`)
+9. `ghsa-8mvj-9vcm-2r68-php56-81.patch` (`Patch9`)
+10. `ghsa-588p-2r25-9crr-php5.patch` (`Patch10`)
 
 ## 4. SPEC File
 
@@ -83,8 +91,8 @@ The following modifications are made for the EL6 build:
 - Use `php-src-security-backports.tar.gz` as the source archive.
 - Remove the original patch definitions and their application directives that are not used with the security backports source tree.
 - Add Anton Barinov's enhanced security patch as `Patch1`.
-- Add the seven individual CVE patches as `Patch2` through `Patch8`.
-- Apply all eight patches during the `%prep` stage.
+- Add the nine individual CVE patches as `Patch2` through `Patch10`.
+- Apply all ten patches during the `%prep` stage.
 - Adjust the ICU-related conditions for EL6.
 - Apply the recode/IMAP configuration workaround.
 - Adjust the embedded PHP library installation path and SONAME.
@@ -163,7 +171,7 @@ sha256sum -c SHA256SUMS
 |---|---|
 | `RPMS/x86_64/` | Built binary RPM packages |
 | `SOURCES/` | Source files, configuration files, and security patches |
-| `SPECS/` | RPM SPEC file |
+| `SPECS/` | SPEC file |
 | `SRPMS/` | Source RPM package |
 | `SHA256SUMS` | SHA-256 checksums of distributed files |
 

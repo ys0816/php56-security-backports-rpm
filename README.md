@@ -1,6 +1,6 @@
 # PHP 5.6.40 Security Backport RPM
 
-## Overview
+## 1. Overview
 
 This repository contains PHP 5.6.40 RPM packages rebuilt from Remi Collet's PHP 5.6 security backports for EL6, with additional security patches based on Anton Barinov's `php2shell-patches` project.
 
@@ -18,8 +18,10 @@ The packages address the following vulnerabilities:
 - CVE-2026-151070
 - CVE-2026-150630
 - CVE-2026-151113
+- CVE-2026-150728
+- CVE-2026-151083
 
-## Changes
+## 2. Changes
 
 - Based on Remi Collet's `PHP-5.6-security-backports` source code.
 - Added Anton Barinov's `php-5.6-enhanced-remicollet.patch` as `Patch1` in the SPEC file. This patch is applied automatically during the `%prep` stage.
@@ -31,12 +33,14 @@ The packages address the following vulnerabilities:
   - `cve-2026-128988-php5.patch` (`Patch6`)
   - `cve-2026-151070-php56-73.patch` (`Patch7`)
   - `cve-2026-151113-150630-php5.patch` (`Patch8`)
+  - `ghsa-8mvj-9vcm-2r68-php56-81.patch` (`Patch9`)
+  - `ghsa-588p-2r25-9crr-php5.patch` (`Patch10`)
 - Modified the SPEC file for EL6 compatibility.
 - Preserved the original RPM Release number: `23.el6.remi`.
 
 The original Release number was retained to maintain version dependencies with related packages such as `php-common` and `php-cli`.
 
-## RPM Information
+## 3. RPM Information
 
 | Item | Value |
 |---|---|
@@ -45,7 +49,7 @@ The original Release number was retained to maintain version dependencies with r
 | RPM Release | 23.el6.remi |
 | Architecture | x86_64 |
 
-## Installation
+## 4. Installation
 
 If PHP `5.6.40-23.el6.remi` is already installed, use either of the following commands to reinstall the package using the RPM provided in this repository.
 
@@ -71,7 +75,7 @@ rpm -Uvh --replacepkgs --test php-5.6.40-23.el6.remi.x86_64.rpm
 
 Run the installation command from the directory containing the RPM file.
 
-## Repository Structure
+## 5. Repository Structure
 
 - `RPMS/x86_64/` - Built binary RPM packages
 - `SOURCES/` - PHP source code, patches, and configuration files
@@ -80,7 +84,7 @@ Run the installation command from the directory containing the RPM file.
 - `BUILD.md` - Build instructions
 - `SHA256SUMS` - SHA-256 checksums of the included files
 
-## References
+## 6. References
 
 - Anton Barinov's PHP2Shell Patches  
   https://github.com/Anton-Barinov/php2shell-patches
@@ -91,7 +95,7 @@ Run the installation command from the directory containing the RPM file.
 - Remi RPM Archive (EL6 PHP 5.6)  
   https://rpms.remirepo.net/archives/enterprise/6/php56/x86_64/
 
-## Disclaimer
+## 7. Disclaimer
 
 This repository is intended for maintaining existing environments running PHP 5.6.40.
 

@@ -192,6 +192,8 @@ Patch5: cve-2026-129496-php5.patch
 Patch6: cve-2026-128988-php5.patch
 Patch7: cve-2026-151070-php56-73.patch
 Patch8: cve-2026-151113-150630-php5.patch
+Patch9: ghsa-8mvj-9vcm-2r68-php56-81.patch
+Patch10: ghsa-588p-2r25-9crr-php5.patch
 
 # WIP
 
@@ -934,6 +936,8 @@ sed -i '/PHP_IMAP.*recode_conflict.*imap/d' ext/recode/config9.m4
 %patch -P6 -p1
 %patch -P7 -p1
 %patch -P8 -p1
+%patch -P9 -p1
+%patch -P10 -p1
 
 rm ext/openssl/tests/bug65538_003.phpt
 
