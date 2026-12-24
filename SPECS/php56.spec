@@ -150,7 +150,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: 5.6.40
-Release: 23%{?dist}.remi
+Release: 41%{?dist}.remi
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -884,12 +884,7 @@ Group: System Environment/Libraries
 # All files licensed under PHP version 3.01
 License: PHP
 Requires: php-common%{?_isa} = %{version}-%{release}
-# EL6 uses the system-provided ICU version
-%if 0%{?rhel} >= 7
-BuildRequires: libicu-devel = 69.1
-%else
 BuildRequires: libicu-devel
-%endif
 Obsoletes: php53-intl, php53u-intl, php54-intl, php54w-intl, php55u-intl, php55w-intl, php56u-intl, php56w-intl
 
 %description intl
