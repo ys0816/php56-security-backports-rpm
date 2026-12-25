@@ -184,6 +184,11 @@ Source51: opcache-default.blacklist
 Source99: php-fpm.init
 
 # Build fixes
+Patch1: cve-2026-128988-php5.patch
+Patch2: cve-2026-151070-php56-73.patch
+Patch3: cve-2026-151113-150630-php5.patch
+Patch4: ghsa-8mvj-9vcm-2r68-php56-81.patch
+Patch5: ghsa-588p-2r25-9crr-php5.patch
 
 # WIP
 
@@ -912,6 +917,12 @@ echo CIBLE = %{name}-%{version}-%{release} oci8=%{with_oci8} libzip=%{with_libzi
 
 # Allow recode to be configured together with IMAP
 sed -i '/PHP_IMAP.*recode_conflict.*imap/d' ext/recode/config9.m4
+
+%patch -P1 -p1
+%patch -P2 -p1
+%patch -P3 -p1
+%patch -P4 -p1
+%patch -P5 -p1
 
 rm ext/openssl/tests/bug65538_003.phpt
 
