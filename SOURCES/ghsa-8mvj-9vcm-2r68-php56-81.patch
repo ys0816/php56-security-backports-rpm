@@ -1,0 +1,9 @@
+--- a/ext/session/mod_files.c
++++ b/ext/session/mod_files.c
+@@ -81,5 +81,5 @@
+ 	key_len = strlen(key);
+-	if (!data || key_len <= data->dirdepth ||
++	if (!data || key_len <= data->dirdepth || php_session_valid_key(key) == FAILURE ||
+ 		buflen < (strlen(data->basedir) + 2 * data->dirdepth + key_len + 5 + sizeof(FILE_PREFIX))) {
+ 		return NULL;
+ 	}
