@@ -150,7 +150,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: 5.6.40
-Release: 41%{?dist}.remi
+Release: 47%{?dist}.remi
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -1117,7 +1117,7 @@ ln -sf ../configure
     --with-t1lib=%{_prefix} \
     --without-gdbm \
     --with-jpeg-dir=%{_prefix} \
-    --with-openssl=/usr/local/openresty/openssl111 \
+    --with-openssl \
     --with-system-ciphers \
 %if %{with_libpcre}
     --with-pcre-regex=%{_prefix} \
