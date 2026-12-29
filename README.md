@@ -4,20 +4,21 @@
 
 ## 1. Overview
 
-This repository provides PHP 5.6.40 RPM packages rebuilt from Remi Collet's PHP 5.6 security backports, with additional security patches based on Anton Barinov's `php2shell-patches` project.
+This repository provides PHP 5.6.40 RPM packages rebuilt from Remi Collet's [PHP 5.6 Security Backports](https://github.com/remicollet/php-src-security), with additional security patches based on Anton Barinov's [PHP2Shell Patches](https://github.com/Anton-Barinov/php2shell-patches) project.
 
 The packages are provided for the following environments:
 
 - EL6 x86_64
 - EL7 x86_64
+- EL8 x86_64
 
-Two OpenSSL build variants are available for each environment.
+Two OpenSSL build variants are available, depending on the target environment.
 
 **OpenSSL compatibility:**
 
-EL6 and EL7 use OpenSSL 1.0 as the standard system OpenSSL version. Accordingly, the `openssl10` variants are intended for environments using the standard OpenSSL 1.0 libraries.
+EL6 and EL7 use OpenSSL 1.0 as the standard system version, while EL8 uses OpenSSL 1.1.
 
-The `openssl11` variants are built against OpenSSL 1.1, installed separately from the system OpenSSL libraries. They do not replace the system OpenSSL installation.
+The `openssl10` variants are available for EL6 and EL7. The `openssl11` variants are available for EL6, EL7, and EL8. The PHP RPM packages do not replace the system OpenSSL installation.
 
 **Available branches:**
 
@@ -27,6 +28,7 @@ The `openssl11` variants are built against OpenSSL 1.1, installed separately fro
 | `php56-openssl10-el7-rpm` | EL7 x86_64 | OpenSSL 1.0 |
 | `php56-openssl11-el6-rpm` | EL6 x86_64 | OpenSSL 1.1 |
 | `php56-openssl11-el7-rpm` | EL7 x86_64 | OpenSSL 1.1 |
+| `php56-openssl11-el8-rpm` | EL8 x86_64 | OpenSSL 1.1 |
 
 The packages address the following vulnerabilities:
 
@@ -57,7 +59,7 @@ The packages address the following vulnerabilities:
 | Item | Value |
 | --- | --- |
 | PHP Version | 5.6.40 |
-| Target Environments | EL6 / EL7 x86_64 |
+| Target Environments | EL6 / EL7 / EL8 x86_64 |
 | OpenSSL Variants | OpenSSL 1.0 / OpenSSL 1.1 |
 | Architecture | x86_64 |
 
@@ -95,7 +97,7 @@ rpm -Uvh --replacepkgs --test <RPM_FILE>
 
 ## 6. References
 
-- [Anton Barinov's PHP2Shell Patches](https://github.com/Anton-Barinov/php2shell-patches)
+- Anton Barinov's [PHP2Shell Patches](https://github.com/Anton-Barinov/php2shell-patches)
 
 - Remi Collet's PHP 5.6 Security Backports
   - [OpenSSL 1.0](https://github.com/remicollet/php-src-security/tree/PHP-5.6-security-backports)
