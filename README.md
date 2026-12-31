@@ -30,22 +30,24 @@ The `openssl10` variants are available for EL6 and EL7. The `openssl11` variants
 | `php56-openssl11-el7-rpm` | EL7 x86_64 | OpenSSL 1.1 |
 | `php56-openssl11-el8-rpm` | EL8 x86_64 | OpenSSL 1.1 |
 
-The packages address the following vulnerabilities:
+**Security fixes:**
 
-- CVE-2026-109618
-- CVE-2026-109619
-- CVE-2026-115560
-- CVE-2026-126714
-- CVE-2026-128064
-- CVE-2026-129289
-- CVE-2026-129496
-- CVE-2026-128988
-- CVE-2026-150185
-- CVE-2026-151070
-- CVE-2026-150630
-- CVE-2026-151113
-- CVE-2026-150728
-- CVE-2026-151083
+| CVE ID | Publication Date | CVSS v4.0 | Description |
+| --- | --- | ---: | --- |
+| CVE-2026-109618 | Oct 21, 2026 | 9.2 (Critical) | PHP2Shell - Remote code execution via memory corruption during out-of-memory handling. |
+| CVE-2026-109619 | Oct 21, 2026 | 9.2 (Critical) | PHP2Shell - Remote code execution via stale global state (use-after-free). |
+| CVE-2026-115560 | Nov 19, 2026 | 9.2 (Critical) | Remote code execution via session upload progress deserialization mismatch. |
+| CVE-2026-126714 | Nov 19, 2026 | 9.2 (Critical) | PHPAfterShell - Remote code execution via partially overwritten session files. |
+| CVE-2026-128064 | Nov 19, 2026 | 8.2 (High) | Sensitive data exposure via plaintext transmission when using mixed-case HTTPS and FTPS schemes. |
+| CVE-2026-129289 | Nov 19, 2026 | 9.2 (Critical) | PHP-FPM request smuggling via unread HTTP request bodies. |
+| CVE-2026-129496 | Nov 19, 2026 | 9.2 (Critical) | Remote code execution via use-after-free in the timezone cache. |
+| CVE-2026-128988 | Dec 17, 2026 | 9.2 (Critical) | OS command injection via shell escaping bypass with legacy multibyte encodings. |
+| CVE-2026-150185 | Dec 17, 2026 | 8.7 (High) | Denial of service via stale multibyte conversion state in ZTS builds. |
+| CVE-2026-151070 | Dec 17, 2026 | 9.3 (Critical) | SQL injection via MySQL string escaping bypass with the GB18030 charset. |
+| CVE-2026-150630 | Dec 17, 2026 | 9.2 (Critical) | Memory corruption in the PHP Apache module after an included script is aborted. |
+| CVE-2026-151113 | Dec 17, 2026 | 9.2 (Critical) | Use-after-free in the PHP Apache module during internal redirects. |
+| CVE-2026-150728 | Dec 17, 2026 | 6.3 (Medium) | Information disclosure of file and directory existence via session path traversal. |
+| CVE-2026-151083 | Dec 17, 2026 | 6.9 (Medium) | Information disclosure via out-of-bounds reads in the MySQL native driver (mysqlnd). |
 
 ## 2. Changes
 
